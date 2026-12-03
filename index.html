@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>My Learning Buddy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to learning activities</a>
+
+  <header class="site-header">
+    <div>
+      <h1>🌈 My Learning Buddy</h1>
+      <p>Learn, play, and grow at your own pace</p>
+    </div>
+    <div class="header-actions">
+      <button id="soundToggle" class="icon-button" type="button" aria-pressed="true">🔊 Sound On</button>
+      <button id="calmToggle" class="icon-button" type="button" aria-pressed="false">🌙 Calm Mode</button>
+    </div>
+  </header>
+
+  <main id="mainContent" class="page-shell">
+    <section id="homeScreen" class="screen" aria-labelledby="homeTitle">
+      <div class="welcome-card">
+        <div>
+          <p class="eyebrow">STUDENT MODE</p>
+          <h2 id="homeTitle">What would you like to learn?</h2>
+          <p>Choose one large card. Every activity has five friendly questions.</p>
+        </div>
+        <div class="star-summary" aria-label="Total stars earned">
+          <span>⭐</span><strong id="homeStars">0</strong><small>Total stars</small>
+        </div>
+      </div>
+
+      <div id="menuGrid" class="menu-grid" aria-label="Learning activities"></div>
+
+      <div class="secondary-actions">
+        <button id="progressMenuButton" class="secondary-button" type="button">📊 View Progress</button>
+        <button id="teacherMenuButton" class="secondary-button" type="button">👩‍🏫 Teacher Demo</button>
+        <button id="resetButton" class="quiet-button" type="button">↺ Reset Demo Data</button>
+      </div>
+    </section>
+
+    <section id="lessonScreen" class="screen hidden" aria-labelledby="lessonTitle">
+      <div class="toolbar">
+        <button class="back-button" type="button" data-action="home">🏠 Home</button>
+        <div class="lesson-status">
+          <span id="questionCounter">Question 1 of 5</span>
+          <span>⭐ <strong id="lessonStars">0</strong></span>
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <p id="lessonCategory" class="eyebrow"></p>
+        <h2 id="lessonTitle">Let us learn</h2>
+        <div class="instruction-row">
+          <p id="questionText" class="question-text"></p>
+          <button id="listenButton" class="listen-button" type="button">🔊 Listen</button>
+        </div>
+        <div id="answerGrid" class="answer-grid" role="group" aria-label="Answer choices"></div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <button id="nextButton" class="primary-button hidden" type="button">Next question ➜</button>
+      </div>
+    </section>
+
+    <section id="matchingScreen" class="screen hidden" aria-labelledby="matchingTitle">
+      <div class="toolbar">
+        <button class="back-button" type="button" data-action="home">🏠 Home</button>
+        <div class="lesson-status"><span>Pairs: <strong id="pairCount">0</strong>/4</span><span>⭐ <strong id="matchStars">0</strong></span></div>
+      </div>
+      <div class="lesson-card">
+        <p class="eyebrow">PICTURE MATCHING</p>
+        <h2 id="matchingTitle">Find two cards that match</h2>
+        <p>Choose one card, then choose its matching card.</p>
+        <div id="matchGrid" class="match-grid" aria-label="Matching cards"></div>
+        <div id="matchFeedback" class="feedback" aria-live="polite"></div>
+        <button id="restartMatchButton" class="primary-button hidden" type="button">Play matching again</button>
+      </div>
+    </section>
+
+    <section id="completeScreen" class="screen hidden" aria-labelledby="completeTitle">
+      <div class="complete-card">
+        <div class="celebration" aria-hidden="true">🌟</div>
+        <h2 id="completeTitle">Wonderful work!</h2>
+        <p id="completeMessage"></p>
+        <div class="result-box"><strong id="resultScore">0</strong><span>correct answers</span></div>
+        <div class="complete-actions">
+          <button id="playAgainButton" class="primary-button" type="button">🔄 Play Again</button>
+          <button class="secondary-button" type="button" data-action="home">🏠 Choose Another Activity</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="progressScreen" class="screen hidden" aria-labelledby="progressTitle">
+      <div class="toolbar"><button class="back-button" type="button" data-action="home">🏠 Home</button></div>
+      <div class="panel">
+        <p class="eyebrow">DEMO PROGRESS</p>
+        <h2 id="progressTitle">Learning Progress</h2>
+        <p>This demo keeps progress only while this browser tab is open. No personal information is collected.</p>
+        <div id="progressSummary" class="progress-summary"></div>
+        <div id="progressList" class="progress-list"></div>
+      </div>
+    </section>
+
+    <section id="teacherScreen" class="screen hidden" aria-labelledby="teacherTitle">
+      <div class="toolbar"><button class="back-button" type="button" data-action="home">🏠 Home</button></div>
+      <div class="panel">
+        <p class="eyebrow">TEACHER DEMO</p>
+        <h2 id="teacherTitle">Classroom Settings</h2>
+        <p>These controls change the current demo immediately. They do not send or save data.</p>
+        <div class="settings-grid">
+          <label class="setting-card"><span>Number of choices</span><select id="choiceCount"><option value="2">2 choices</option><option value="3">3 choices</option><option value="4" selected>4 choices</option></select></label>
+          <label class="setting-card"><span>Speech speed</span><select id="speechRate"><option value="0.65">Slow</option><option value="0.8" selected>Comfortable</option><option value="1">Normal</option></select></label>
+          <label class="setting-card"><span>Text size</span><select id="textSize"><option value="normal" selected>Large</option><option value="larger">Extra large</option></select></label>
+          <label class="setting-card switch-row"><span>Read questions automatically</span><input id="autoSpeak" type="checkbox"></label>
+        </div>
+        <div class="teacher-note"><strong>Teacher note:</strong> Begin with two choices for students who need less visual complexity. Increase to three or four only when comfortable.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>Community Project Demo • Works offline in Microsoft Edge, Google Chrome, or Firefox</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
